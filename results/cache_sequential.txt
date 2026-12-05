@@ -1,0 +1,70 @@
+Implementation=sequential Trial=1
+N=2048 d=256 Bq=32 Bk=64 kernel_ms=1434.455
+
+ Performance counter stats for './sequential-flash-attention/sequential_flash_attention 2048 256 --bq 32 --bk 64 --seed 42 --quiet':
+
+        19,775,856      cache-references:u                                                    
+           101,418      cache-misses:u                   #    0.51% of all cache refs         
+
+       1.471368737 seconds time elapsed
+
+       1.463358000 seconds user
+       0.003989000 seconds sys
+
+
+Implementation=sequential Trial=2
+N=2048 d=256 Bq=32 Bk=64 kernel_ms=1437.488
+
+ Performance counter stats for './sequential-flash-attention/sequential_flash_attention 2048 256 --bq 32 --bk 64 --seed 42 --quiet':
+
+        21,090,859      cache-references:u                                                    
+           103,649      cache-misses:u                   #    0.49% of all cache refs         
+
+       1.474320865 seconds time elapsed
+
+       1.465281000 seconds user
+       0.004983000 seconds sys
+
+
+Implementation=sequential Trial=3
+N=2048 d=256 Bq=32 Bk=64 kernel_ms=1439.285
+
+ Performance counter stats for './sequential-flash-attention/sequential_flash_attention 2048 256 --bq 32 --bk 64 --seed 42 --quiet':
+
+        23,893,643      cache-references:u                                                    
+             1,528      cache-misses:u                   #    0.01% of all cache refs         
+
+       1.484314336 seconds time elapsed
+
+       1.470361000 seconds user
+       0.009975000 seconds sys
+
+
+Implementation=sequential Trial=4
+N=2048 d=256 Bq=32 Bk=64 kernel_ms=1436.091
+
+ Performance counter stats for './sequential-flash-attention/sequential_flash_attention 2048 256 --bq 32 --bk 64 --seed 42 --quiet':
+
+        20,082,271      cache-references:u                                                    
+           122,535      cache-misses:u                   #    0.61% of all cache refs         
+
+       1.472652643 seconds time elapsed
+
+       1.463651000 seconds user
+       0.004982000 seconds sys
+
+
+Implementation=sequential Trial=5
+N=2048 d=256 Bq=32 Bk=64 kernel_ms=1440.722
+
+ Performance counter stats for './sequential-flash-attention/sequential_flash_attention 2048 256 --bq 32 --bk 64 --seed 42 --quiet':
+
+        21,833,541      cache-references:u                                                    
+           115,576      cache-misses:u                   #    0.53% of all cache refs         
+
+       1.477421694 seconds time elapsed
+
+       1.470356000 seconds user
+       0.002995000 seconds sys
+
+

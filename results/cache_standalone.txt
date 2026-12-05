@@ -1,0 +1,70 @@
+Implementation=standalone Trial=1
+N=2048 d=256 Bq=32 Bk=64 kernel_ms=347.603
+
+ Performance counter stats for './simple-parallel-flash-attention/simple_parallel_flash_attention 2048 256 --bq 32 --bk 64 --seed 42 --quiet':
+
+        20,987,679      cache-references:u                                                    
+           123,320      cache-misses:u                   #    0.59% of all cache refs         
+
+       0.384941471 seconds time elapsed
+
+       1.419040000 seconds user
+       0.005989000 seconds sys
+
+
+Implementation=standalone Trial=2
+N=2048 d=256 Bq=32 Bk=64 kernel_ms=345.662
+
+ Performance counter stats for './simple-parallel-flash-attention/simple_parallel_flash_attention 2048 256 --bq 32 --bk 64 --seed 42 --quiet':
+
+        17,672,764      cache-references:u                                                    
+           125,211      cache-misses:u                   #    0.71% of all cache refs         
+
+       0.382774751 seconds time elapsed
+
+       1.409614000 seconds user
+       0.005973000 seconds sys
+
+
+Implementation=standalone Trial=3
+N=2048 d=256 Bq=32 Bk=64 kernel_ms=346.262
+
+ Performance counter stats for './simple-parallel-flash-attention/simple_parallel_flash_attention 2048 256 --bq 32 --bk 64 --seed 42 --quiet':
+
+        19,918,376      cache-references:u                                                    
+           121,923      cache-misses:u                   #    0.61% of all cache refs         
+
+       0.383267610 seconds time elapsed
+
+       1.412084000 seconds user
+       0.006979000 seconds sys
+
+
+Implementation=standalone Trial=4
+N=2048 d=256 Bq=32 Bk=64 kernel_ms=346.057
+
+ Performance counter stats for './simple-parallel-flash-attention/simple_parallel_flash_attention 2048 256 --bq 32 --bk 64 --seed 42 --quiet':
+
+        19,550,426      cache-references:u                                                    
+           117,897      cache-misses:u                   #    0.60% of all cache refs         
+
+       0.383133386 seconds time elapsed
+
+       1.411777000 seconds user
+       0.005982000 seconds sys
+
+
+Implementation=standalone Trial=5
+N=2048 d=256 Bq=32 Bk=64 kernel_ms=345.720
+
+ Performance counter stats for './simple-parallel-flash-attention/simple_parallel_flash_attention 2048 256 --bq 32 --bk 64 --seed 42 --quiet':
+
+        21,450,416      cache-references:u                                                    
+           124,835      cache-misses:u                   #    0.58% of all cache refs         
+
+       0.382640149 seconds time elapsed
+
+       1.405996000 seconds user
+       0.010947000 seconds sys
+
+

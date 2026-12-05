@@ -1,0 +1,70 @@
+Implementation=naive Trial=1
+N=2048 d=256 kernel_ms=3510.422
+
+ Performance counter stats for './naive_attention/naive_attention 2048 256 --seed 42 --quiet':
+
+     1,215,643,442      cache-references:u                                                    
+         1,125,717      cache-misses:u                   #    0.09% of all cache refs         
+
+       3.547412817 seconds time elapsed
+
+       3.513237000 seconds user
+       0.025932000 seconds sys
+
+
+Implementation=naive Trial=2
+N=2048 d=256 kernel_ms=3505.550
+
+ Performance counter stats for './naive_attention/naive_attention 2048 256 --seed 42 --quiet':
+
+     1,215,634,700      cache-references:u                                                    
+         1,042,596      cache-misses:u                   #    0.09% of all cache refs         
+
+       3.542401949 seconds time elapsed
+
+       3.515073000 seconds user
+       0.018955000 seconds sys
+
+
+Implementation=naive Trial=3
+N=2048 d=256 kernel_ms=3500.773
+
+ Performance counter stats for './naive_attention/naive_attention 2048 256 --seed 42 --quiet':
+
+     1,215,613,941      cache-references:u                                                    
+         1,098,106      cache-misses:u                   #    0.09% of all cache refs         
+
+       3.537782460 seconds time elapsed
+
+       3.509442000 seconds user
+       0.019941000 seconds sys
+
+
+Implementation=naive Trial=4
+N=2048 d=256 kernel_ms=3500.499
+
+ Performance counter stats for './naive_attention/naive_attention 2048 256 --seed 42 --quiet':
+
+     1,215,640,815      cache-references:u                                                    
+         1,140,541      cache-misses:u                   #    0.09% of all cache refs         
+
+       3.537154319 seconds time elapsed
+
+       3.506768000 seconds user
+       0.021935000 seconds sys
+
+
+Implementation=naive Trial=5
+N=2048 d=256 kernel_ms=3558.622
+
+ Performance counter stats for './naive_attention/naive_attention 2048 256 --seed 42 --quiet':
+
+     1,215,742,545      cache-references:u                                                    
+         1,124,250      cache-misses:u                   #    0.09% of all cache refs         
+
+       3.595606730 seconds time elapsed
+
+       3.567816000 seconds user
+       0.018955000 seconds sys
+
+

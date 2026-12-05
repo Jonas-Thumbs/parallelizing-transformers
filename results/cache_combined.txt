@@ -1,0 +1,210 @@
+Variant=simple Trial=1
+variant=simple threads=4 splits=1 N=2048 d=256 Bq=32 Bk=64 repeat=1 kernel_ms=353.262 mean_ms=353.262
+
+ Performance counter stats for './parallel-flash-attention/parallel_flash_attention 2048 256 --variant simple --threads 4 --splits 4 --bq 32 --bk 64 --seed 42 --repeat 1 --quiet':
+
+        22,427,471      cache-references:u                                                    
+            35,869      cache-misses:u                   #    0.16% of all cache refs         
+
+       0.390499531 seconds time elapsed
+
+       1.437317000 seconds user
+       0.009973000 seconds sys
+
+
+Variant=simple Trial=2
+variant=simple threads=4 splits=1 N=2048 d=256 Bq=32 Bk=64 repeat=1 kernel_ms=353.249 mean_ms=353.249
+
+ Performance counter stats for './parallel-flash-attention/parallel_flash_attention 2048 256 --variant simple --threads 4 --splits 4 --bq 32 --bk 64 --seed 42 --repeat 1 --quiet':
+
+        20,176,400      cache-references:u                                                    
+             2,830      cache-misses:u                   #    0.01% of all cache refs         
+
+       0.389426004 seconds time elapsed
+
+       1.436056000 seconds user
+       0.009951000 seconds sys
+
+
+Variant=simple Trial=3
+variant=simple threads=4 splits=1 N=2048 d=256 Bq=32 Bk=64 repeat=1 kernel_ms=363.848 mean_ms=363.848
+
+ Performance counter stats for './parallel-flash-attention/parallel_flash_attention 2048 256 --variant simple --threads 4 --splits 4 --bq 32 --bk 64 --seed 42 --repeat 1 --quiet':
+
+        21,481,424      cache-references:u                                                    
+             2,041      cache-misses:u                   #    0.01% of all cache refs         
+
+       0.399832530 seconds time elapsed
+
+       1.454454000 seconds user
+       0.005971000 seconds sys
+
+
+Variant=simple Trial=4
+variant=simple threads=4 splits=1 N=2048 d=256 Bq=32 Bk=64 repeat=1 kernel_ms=365.153 mean_ms=365.153
+
+ Performance counter stats for './parallel-flash-attention/parallel_flash_attention 2048 256 --variant simple --threads 4 --splits 4 --bq 32 --bk 64 --seed 42 --repeat 1 --quiet':
+
+        21,331,253      cache-references:u                                                    
+             2,015      cache-misses:u                   #    0.01% of all cache refs         
+
+       0.401137708 seconds time elapsed
+
+       1.454339000 seconds user
+       0.005979000 seconds sys
+
+
+Variant=simple Trial=5
+variant=simple threads=4 splits=1 N=2048 d=256 Bq=32 Bk=64 repeat=1 kernel_ms=353.086 mean_ms=353.086
+
+ Performance counter stats for './parallel-flash-attention/parallel_flash_attention 2048 256 --variant simple --threads 4 --splits 4 --bq 32 --bk 64 --seed 42 --repeat 1 --quiet':
+
+        21,325,957      cache-references:u                                                    
+             2,211      cache-misses:u                   #    0.01% of all cache refs         
+
+       0.389057440 seconds time elapsed
+
+       1.439183000 seconds user
+       0.005972000 seconds sys
+
+
+Variant=simd Trial=1
+variant=simd threads=4 splits=1 N=2048 d=256 Bq=32 Bk=64 repeat=1 kernel_ms=127.033 mean_ms=127.033
+
+ Performance counter stats for './parallel-flash-attention/parallel_flash_attention 2048 256 --variant simd --threads 4 --splits 4 --bq 32 --bk 64 --seed 42 --repeat 1 --quiet':
+
+        25,664,396      cache-references:u                                                    
+            58,903      cache-misses:u                   #    0.23% of all cache refs         
+
+       0.164283810 seconds time elapsed
+
+       0.535231000 seconds user
+       0.009919000 seconds sys
+
+
+Variant=simd Trial=2
+variant=simd threads=4 splits=1 N=2048 d=256 Bq=32 Bk=64 repeat=1 kernel_ms=126.381 mean_ms=126.381
+
+ Performance counter stats for './parallel-flash-attention/parallel_flash_attention 2048 256 --variant simd --threads 4 --splits 4 --bq 32 --bk 64 --seed 42 --repeat 1 --quiet':
+
+        17,309,769      cache-references:u                                                    
+            61,949      cache-misses:u                   #    0.36% of all cache refs         
+
+       0.163665513 seconds time elapsed
+
+       0.529658000 seconds user
+       0.012936000 seconds sys
+
+
+Variant=simd Trial=3
+variant=simd threads=4 splits=1 N=2048 d=256 Bq=32 Bk=64 repeat=1 kernel_ms=126.635 mean_ms=126.635
+
+ Performance counter stats for './parallel-flash-attention/parallel_flash_attention 2048 256 --variant simd --threads 4 --splits 4 --bq 32 --bk 64 --seed 42 --repeat 1 --quiet':
+
+        19,093,588      cache-references:u                                                    
+            77,214      cache-misses:u                   #    0.40% of all cache refs         
+
+       0.163846216 seconds time elapsed
+
+       0.533492000 seconds user
+       0.009963000 seconds sys
+
+
+Variant=simd Trial=4
+variant=simd threads=4 splits=1 N=2048 d=256 Bq=32 Bk=64 repeat=1 kernel_ms=126.055 mean_ms=126.055
+
+ Performance counter stats for './parallel-flash-attention/parallel_flash_attention 2048 256 --variant simd --threads 4 --splits 4 --bq 32 --bk 64 --seed 42 --repeat 1 --quiet':
+
+        17,232,937      cache-references:u                                                    
+            77,677      cache-misses:u                   #    0.45% of all cache refs         
+
+       0.163182973 seconds time elapsed
+
+       0.535197000 seconds user
+       0.005997000 seconds sys
+
+
+Variant=simd Trial=5
+variant=simd threads=4 splits=1 N=2048 d=256 Bq=32 Bk=64 repeat=1 kernel_ms=126.136 mean_ms=126.136
+
+ Performance counter stats for './parallel-flash-attention/parallel_flash_attention 2048 256 --variant simd --threads 4 --splits 4 --bq 32 --bk 64 --seed 42 --repeat 1 --quiet':
+
+        19,636,452      cache-references:u                                                    
+            77,441      cache-misses:u                   #    0.39% of all cache refs         
+
+       0.163141160 seconds time elapsed
+
+       0.531320000 seconds user
+       0.009948000 seconds sys
+
+
+Variant=splitkv Trial=1
+variant=splitkv threads=4 splits=4 N=2048 d=256 Bq=32 Bk=64 repeat=1 kernel_ms=137.924 mean_ms=137.924
+
+ Performance counter stats for './parallel-flash-attention/parallel_flash_attention 2048 256 --variant splitkv --threads 4 --splits 4 --bq 32 --bk 64 --seed 42 --repeat 1 --quiet':
+
+        18,994,852      cache-references:u                                                    
+           322,209      cache-misses:u                   #    1.70% of all cache refs         
+
+       0.175052464 seconds time elapsed
+
+       0.579793000 seconds user
+       0.009011000 seconds sys
+
+
+Variant=splitkv Trial=2
+variant=splitkv threads=4 splits=4 N=2048 d=256 Bq=32 Bk=64 repeat=1 kernel_ms=138.095 mean_ms=138.095
+
+ Performance counter stats for './parallel-flash-attention/parallel_flash_attention 2048 256 --variant splitkv --threads 4 --splits 4 --bq 32 --bk 64 --seed 42 --repeat 1 --quiet':
+
+        21,608,532      cache-references:u                                                    
+           365,295      cache-misses:u                   #    1.69% of all cache refs         
+
+       0.175092432 seconds time elapsed
+
+       0.573526000 seconds user
+       0.015934000 seconds sys
+
+
+Variant=splitkv Trial=3
+variant=splitkv threads=4 splits=4 N=2048 d=256 Bq=32 Bk=64 repeat=1 kernel_ms=138.410 mean_ms=138.410
+
+ Performance counter stats for './parallel-flash-attention/parallel_flash_attention 2048 256 --variant splitkv --threads 4 --splits 4 --bq 32 --bk 64 --seed 42 --repeat 1 --quiet':
+
+        21,092,525      cache-references:u                                                    
+           346,087      cache-misses:u                   #    1.64% of all cache refs         
+
+       0.175497332 seconds time elapsed
+
+       0.576735000 seconds user
+       0.013945000 seconds sys
+
+
+Variant=splitkv Trial=4
+variant=splitkv threads=4 splits=4 N=2048 d=256 Bq=32 Bk=64 repeat=1 kernel_ms=137.621 mean_ms=137.621
+
+ Performance counter stats for './parallel-flash-attention/parallel_flash_attention 2048 256 --variant splitkv --threads 4 --splits 4 --bq 32 --bk 64 --seed 42 --repeat 1 --quiet':
+
+        20,698,695      cache-references:u                                                    
+           268,912      cache-misses:u                   #    1.30% of all cache refs         
+
+       0.174950088 seconds time elapsed
+
+       0.578650000 seconds user
+       0.008994000 seconds sys
+
+
+Variant=splitkv Trial=5
+variant=splitkv threads=4 splits=4 N=2048 d=256 Bq=32 Bk=64 repeat=1 kernel_ms=138.118 mean_ms=138.118
+
+ Performance counter stats for './parallel-flash-attention/parallel_flash_attention 2048 256 --variant splitkv --threads 4 --splits 4 --bq 32 --bk 64 --seed 42 --repeat 1 --quiet':
+
+        22,884,775      cache-references:u                                                    
+           367,517      cache-misses:u                   #    1.61% of all cache refs         
+
+       0.175525644 seconds time elapsed
+
+       0.576926000 seconds user
+       0.012967000 seconds sys
+
+
