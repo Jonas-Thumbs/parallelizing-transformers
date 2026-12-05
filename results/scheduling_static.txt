@@ -1,0 +1,20 @@
+Schedule=static Variant=simple Trial=1
+variant=simple threads=4 splits=1 N=2048 d=256 Bq=32 Bk=64 repeat=1 kernel_ms=818.899 mean_ms=818.899
+Schedule=static Variant=simple Trial=2
+variant=simple threads=4 splits=1 N=2048 d=256 Bq=32 Bk=64 repeat=1 kernel_ms=524.275 mean_ms=524.275
+Schedule=static Variant=simple Trial=3
+variant=simple threads=4 splits=1 N=2048 d=256 Bq=32 Bk=64 repeat=1 kernel_ms=428.817 mean_ms=428.817
+Schedule=static Variant=simple Trial=4
+variant=simple threads=4 splits=1 N=2048 d=256 Bq=32 Bk=64 repeat=1 kernel_ms=447.231 mean_ms=447.231
+Schedule=static Variant=simple Trial=5
+variant=simple threads=4 splits=1 N=2048 d=256 Bq=32 Bk=64 repeat=1 kernel_ms=422.603 mean_ms=422.603
+Schedule=static Variant=simd Trial=1
+variant=simd threads=4 splits=1 N=2048 d=256 Bq=32 Bk=64 repeat=1 kernel_ms=155.215 mean_ms=155.215
+Schedule=static Variant=simd Trial=2
+variant=simd threads=4 splits=1 N=2048 d=256 Bq=32 Bk=64 repeat=1 kernel_ms=155.143 mean_ms=155.143
+Schedule=static Variant=simd Trial=3
+variant=simd threads=4 splits=1 N=2048 d=256 Bq=32 Bk=64 repeat=1 kernel_ms=156.183 mean_ms=156.183
+Schedule=static Variant=simd Trial=4
+variant=simd threads=4 splits=1 N=2048 d=256 Bq=32 Bk=64 repeat=1 kernel_ms=158.136 mean_ms=158.136
+Schedule=static Variant=simd Trial=5
+variant=simd threads=4 splits=1 N=2048 d=256 Bq=32 Bk=64 repeat=1 kernel_ms=156.603 mean_ms=156.603

@@ -1,0 +1,40 @@
+Threads=1 Trial=1
+variant=simd threads=1 splits=1 N=2048 d=256 Bq=32 Bk=64 repeat=1 kernel_ms=997.589 mean_ms=997.589
+Threads=1 Trial=2
+variant=simd threads=1 splits=1 N=2048 d=256 Bq=32 Bk=64 repeat=1 kernel_ms=626.018 mean_ms=626.018
+Threads=1 Trial=3
+variant=simd threads=1 splits=1 N=2048 d=256 Bq=32 Bk=64 repeat=1 kernel_ms=589.110 mean_ms=589.110
+Threads=1 Trial=4
+variant=simd threads=1 splits=1 N=2048 d=256 Bq=32 Bk=64 repeat=1 kernel_ms=536.793 mean_ms=536.793
+Threads=1 Trial=5
+variant=simd threads=1 splits=1 N=2048 d=256 Bq=32 Bk=64 repeat=1 kernel_ms=543.809 mean_ms=543.809
+Threads=2 Trial=1
+variant=simd threads=2 splits=1 N=2048 d=256 Bq=32 Bk=64 repeat=1 kernel_ms=590.026 mean_ms=590.026
+Threads=2 Trial=2
+variant=simd threads=2 splits=1 N=2048 d=256 Bq=32 Bk=64 repeat=1 kernel_ms=400.826 mean_ms=400.826
+Threads=2 Trial=3
+variant=simd threads=2 splits=1 N=2048 d=256 Bq=32 Bk=64 repeat=1 kernel_ms=310.312 mean_ms=310.312
+Threads=2 Trial=4
+variant=simd threads=2 splits=1 N=2048 d=256 Bq=32 Bk=64 repeat=1 kernel_ms=311.122 mean_ms=311.122
+Threads=2 Trial=5
+variant=simd threads=2 splits=1 N=2048 d=256 Bq=32 Bk=64 repeat=1 kernel_ms=307.958 mean_ms=307.958
+Threads=4 Trial=1
+variant=simd threads=4 splits=1 N=2048 d=256 Bq=32 Bk=64 repeat=1 kernel_ms=296.074 mean_ms=296.074
+Threads=4 Trial=2
+variant=simd threads=4 splits=1 N=2048 d=256 Bq=32 Bk=64 repeat=1 kernel_ms=257.726 mean_ms=257.726
+Threads=4 Trial=3
+variant=simd threads=4 splits=1 N=2048 d=256 Bq=32 Bk=64 repeat=1 kernel_ms=238.619 mean_ms=238.619
+Threads=4 Trial=4
+variant=simd threads=4 splits=1 N=2048 d=256 Bq=32 Bk=64 repeat=1 kernel_ms=191.537 mean_ms=191.537
+Threads=4 Trial=5
+variant=simd threads=4 splits=1 N=2048 d=256 Bq=32 Bk=64 repeat=1 kernel_ms=190.534 mean_ms=190.534
+Threads=8 Trial=1
+variant=simd threads=8 splits=1 N=2048 d=256 Bq=32 Bk=64 repeat=1 kernel_ms=149.720 mean_ms=149.720
+Threads=8 Trial=2
+variant=simd threads=8 splits=1 N=2048 d=256 Bq=32 Bk=64 repeat=1 kernel_ms=149.459 mean_ms=149.459
+Threads=8 Trial=3
+variant=simd threads=8 splits=1 N=2048 d=256 Bq=32 Bk=64 repeat=1 kernel_ms=143.946 mean_ms=143.946
+Threads=8 Trial=4
+variant=simd threads=8 splits=1 N=2048 d=256 Bq=32 Bk=64 repeat=1 kernel_ms=113.266 mean_ms=113.266
+Threads=8 Trial=5
+variant=simd threads=8 splits=1 N=2048 d=256 Bq=32 Bk=64 repeat=1 kernel_ms=113.606 mean_ms=113.606

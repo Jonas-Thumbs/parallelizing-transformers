@@ -1,0 +1,45 @@
+Variant=simple Trial=1
+variant=simple threads=4 splits=1 N=2048 d=256 Bq=32 Bk=64 repeat=1 kernel_ms=824.138 mean_ms=824.138
+minor=2249 major=0 rss_kb=18780
+Variant=simple Trial=2
+variant=simple threads=4 splits=1 N=2048 d=256 Bq=32 Bk=64 repeat=1 kernel_ms=527.107 mean_ms=527.107
+minor=2247 major=1 rss_kb=18680
+Variant=simple Trial=3
+variant=simple threads=4 splits=1 N=2048 d=256 Bq=32 Bk=64 repeat=1 kernel_ms=427.499 mean_ms=427.499
+minor=2248 major=0 rss_kb=18404
+Variant=simple Trial=4
+variant=simple threads=4 splits=1 N=2048 d=256 Bq=32 Bk=64 repeat=1 kernel_ms=427.492 mean_ms=427.492
+minor=2247 major=1 rss_kb=18596
+Variant=simple Trial=5
+variant=simple threads=4 splits=1 N=2048 d=256 Bq=32 Bk=64 repeat=1 kernel_ms=423.098 mean_ms=423.098
+minor=2246 major=2 rss_kb=18256
+Variant=simd Trial=1
+variant=simd threads=4 splits=1 N=2048 d=256 Bq=32 Bk=64 repeat=1 kernel_ms=155.817 mean_ms=155.817
+minor=2246 major=1 rss_kb=18620
+Variant=simd Trial=2
+variant=simd threads=4 splits=1 N=2048 d=256 Bq=32 Bk=64 repeat=1 kernel_ms=155.779 mean_ms=155.779
+minor=2249 major=1 rss_kb=18484
+Variant=simd Trial=3
+variant=simd threads=4 splits=1 N=2048 d=256 Bq=32 Bk=64 repeat=1 kernel_ms=157.121 mean_ms=157.121
+minor=2250 major=0 rss_kb=18636
+Variant=simd Trial=4
+variant=simd threads=4 splits=1 N=2048 d=256 Bq=32 Bk=64 repeat=1 kernel_ms=155.206 mean_ms=155.206
+minor=2243 major=2 rss_kb=18480
+Variant=simd Trial=5
+variant=simd threads=4 splits=1 N=2048 d=256 Bq=32 Bk=64 repeat=1 kernel_ms=155.096 mean_ms=155.096
+minor=2246 major=1 rss_kb=18472
+Variant=splitkv Trial=1
+variant=splitkv threads=4 splits=4 N=2048 d=256 Bq=32 Bk=64 repeat=1 kernel_ms=170.114 mean_ms=170.114
+minor=2731 major=0 rss_kb=35216
+Variant=splitkv Trial=2
+variant=splitkv threads=4 splits=4 N=2048 d=256 Bq=32 Bk=64 repeat=1 kernel_ms=171.515 mean_ms=171.515
+minor=2733 major=0 rss_kb=34528
+Variant=splitkv Trial=3
+variant=splitkv threads=4 splits=4 N=2048 d=256 Bq=32 Bk=64 repeat=1 kernel_ms=171.166 mean_ms=171.166
+minor=2734 major=0 rss_kb=34916
+Variant=splitkv Trial=4
+variant=splitkv threads=4 splits=4 N=2048 d=256 Bq=32 Bk=64 repeat=1 kernel_ms=170.806 mean_ms=170.806
+minor=2731 major=0 rss_kb=34724
+Variant=splitkv Trial=5
+variant=splitkv threads=4 splits=4 N=2048 d=256 Bq=32 Bk=64 repeat=1 kernel_ms=171.588 mean_ms=171.588
+minor=2730 major=0 rss_kb=35060

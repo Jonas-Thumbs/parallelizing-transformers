@@ -1,0 +1,40 @@
+N=512 d=64 Trial=1
+N=512 d=64 Bq=32 Bk=64 kernel_ms=11.876
+N=512 d=64 Trial=2
+N=512 d=64 Bq=32 Bk=64 kernel_ms=12.044
+N=512 d=64 Trial=3
+N=512 d=64 Bq=32 Bk=64 kernel_ms=11.882
+N=512 d=64 Trial=4
+N=512 d=64 Bq=32 Bk=64 kernel_ms=11.900
+N=512 d=64 Trial=5
+N=512 d=64 Bq=32 Bk=64 kernel_ms=13.206
+N=1024 d=64 Trial=1
+N=1024 d=64 Bq=32 Bk=64 kernel_ms=45.670
+N=1024 d=64 Trial=2
+N=1024 d=64 Bq=32 Bk=64 kernel_ms=46.175
+N=1024 d=64 Trial=3
+N=1024 d=64 Bq=32 Bk=64 kernel_ms=47.359
+N=1024 d=64 Trial=4
+N=1024 d=64 Bq=32 Bk=64 kernel_ms=45.861
+N=1024 d=64 Trial=5
+N=1024 d=64 Bq=32 Bk=64 kernel_ms=45.863
+N=2048 d=64 Trial=1
+N=2048 d=64 Bq=32 Bk=64 kernel_ms=181.129
+N=2048 d=64 Trial=2
+N=2048 d=64 Bq=32 Bk=64 kernel_ms=172.838
+N=2048 d=64 Trial=3
+N=2048 d=64 Bq=32 Bk=64 kernel_ms=128.012
+N=2048 d=64 Trial=4
+N=2048 d=64 Bq=32 Bk=64 kernel_ms=128.531
+N=2048 d=64 Trial=5
+N=2048 d=64 Bq=32 Bk=64 kernel_ms=128.197
+N=2048 d=256 Trial=1
+N=2048 d=256 Bq=32 Bk=64 kernel_ms=431.127
+N=2048 d=256 Trial=2
+N=2048 d=256 Bq=32 Bk=64 kernel_ms=417.249
+N=2048 d=256 Trial=3
+N=2048 d=256 Bq=32 Bk=64 kernel_ms=414.821
+N=2048 d=256 Trial=4
+N=2048 d=256 Bq=32 Bk=64 kernel_ms=413.197
+N=2048 d=256 Trial=5
+N=2048 d=256 Bq=32 Bk=64 kernel_ms=412.943

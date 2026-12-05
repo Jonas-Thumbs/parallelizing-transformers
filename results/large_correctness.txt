@@ -1,0 +1,9 @@
+Variant=simple
+variant=simple threads=4 splits=1 N=2048 d=256 Bq=32 Bk=64 repeat=1 kernel_ms=791.292 mean_ms=791.292
+check: max_abs_err=5.440e-15 PASSED
+Variant=simd
+variant=simd threads=4 splits=1 N=2048 d=256 Bq=32 Bk=64 repeat=1 kernel_ms=302.887 mean_ms=302.887
+check: max_abs_err=4.663e-15 PASSED
+Variant=splitkv
+variant=splitkv threads=4 splits=4 N=2048 d=256 Bq=32 Bk=64 repeat=1 kernel_ms=328.544 mean_ms=328.544
+check: max_abs_err=4.052e-15 PASSED

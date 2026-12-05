@@ -1,0 +1,20 @@
+Schedule=guided Variant=simple Trial=1
+variant=simple threads=4 splits=1 N=2048 d=256 Bq=32 Bk=64 repeat=1 kernel_ms=776.381 mean_ms=776.381
+Schedule=guided Variant=simple Trial=2
+variant=simple threads=4 splits=1 N=2048 d=256 Bq=32 Bk=64 repeat=1 kernel_ms=504.202 mean_ms=504.202
+Schedule=guided Variant=simple Trial=3
+variant=simple threads=4 splits=1 N=2048 d=256 Bq=32 Bk=64 repeat=1 kernel_ms=429.520 mean_ms=429.520
+Schedule=guided Variant=simple Trial=4
+variant=simple threads=4 splits=1 N=2048 d=256 Bq=32 Bk=64 repeat=1 kernel_ms=426.656 mean_ms=426.656
+Schedule=guided Variant=simple Trial=5
+variant=simple threads=4 splits=1 N=2048 d=256 Bq=32 Bk=64 repeat=1 kernel_ms=421.586 mean_ms=421.586
+Schedule=guided Variant=simd Trial=1
+variant=simd threads=4 splits=1 N=2048 d=256 Bq=32 Bk=64 repeat=1 kernel_ms=155.437 mean_ms=155.437
+Schedule=guided Variant=simd Trial=2
+variant=simd threads=4 splits=1 N=2048 d=256 Bq=32 Bk=64 repeat=1 kernel_ms=155.571 mean_ms=155.571
+Schedule=guided Variant=simd Trial=3
+variant=simd threads=4 splits=1 N=2048 d=256 Bq=32 Bk=64 repeat=1 kernel_ms=153.808 mean_ms=153.808
+Schedule=guided Variant=simd Trial=4
+variant=simd threads=4 splits=1 N=2048 d=256 Bq=32 Bk=64 repeat=1 kernel_ms=155.186 mean_ms=155.186
+Schedule=guided Variant=simd Trial=5
+variant=simd threads=4 splits=1 N=2048 d=256 Bq=32 Bk=64 repeat=1 kernel_ms=156.019 mean_ms=156.019

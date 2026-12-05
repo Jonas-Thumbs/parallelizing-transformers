@@ -1,0 +1,15 @@
+Trial=1
+N=2048 d=256 Bq=32 Bk=64 kernel_ms=2185.757
+minor=2165 major=0 rss_kb=18152
+Trial=2
+N=2048 d=256 Bq=32 Bk=64 kernel_ms=2014.998
+minor=2164 major=0 rss_kb=18252
+Trial=3
+N=2048 d=256 Bq=32 Bk=64 kernel_ms=2107.687
+minor=2164 major=0 rss_kb=18240
+Trial=4
+N=2048 d=256 Bq=32 Bk=64 kernel_ms=1521.296
+minor=2167 major=0 rss_kb=18524
+Trial=5
+N=2048 d=256 Bq=32 Bk=64 kernel_ms=2099.585
+minor=2162 major=0 rss_kb=18184

@@ -1,0 +1,120 @@
+Variant=simple Bk=16 Trial=1
+variant=simple threads=4 splits=1 N=2048 d=256 Bq=32 Bk=16 repeat=1 kernel_ms=797.381 mean_ms=797.381
+Variant=simple Bk=16 Trial=2
+variant=simple threads=4 splits=1 N=2048 d=256 Bq=32 Bk=16 repeat=1 kernel_ms=505.123 mean_ms=505.123
+Variant=simple Bk=16 Trial=3
+variant=simple threads=4 splits=1 N=2048 d=256 Bq=32 Bk=16 repeat=1 kernel_ms=437.095 mean_ms=437.095
+Variant=simple Bk=16 Trial=4
+variant=simple threads=4 splits=1 N=2048 d=256 Bq=32 Bk=16 repeat=1 kernel_ms=431.519 mean_ms=431.519
+Variant=simple Bk=16 Trial=5
+variant=simple threads=4 splits=1 N=2048 d=256 Bq=32 Bk=16 repeat=1 kernel_ms=432.505 mean_ms=432.505
+Variant=simple Bk=32 Trial=1
+variant=simple threads=4 splits=1 N=2048 d=256 Bq=32 Bk=32 repeat=1 kernel_ms=427.967 mean_ms=427.967
+Variant=simple Bk=32 Trial=2
+variant=simple threads=4 splits=1 N=2048 d=256 Bq=32 Bk=32 repeat=1 kernel_ms=428.013 mean_ms=428.013
+Variant=simple Bk=32 Trial=3
+variant=simple threads=4 splits=1 N=2048 d=256 Bq=32 Bk=32 repeat=1 kernel_ms=425.001 mean_ms=425.001
+Variant=simple Bk=32 Trial=4
+variant=simple threads=4 splits=1 N=2048 d=256 Bq=32 Bk=32 repeat=1 kernel_ms=424.050 mean_ms=424.050
+Variant=simple Bk=32 Trial=5
+variant=simple threads=4 splits=1 N=2048 d=256 Bq=32 Bk=32 repeat=1 kernel_ms=429.077 mean_ms=429.077
+Variant=simple Bk=64 Trial=1
+variant=simple threads=4 splits=1 N=2048 d=256 Bq=32 Bk=64 repeat=1 kernel_ms=424.049 mean_ms=424.049
+Variant=simple Bk=64 Trial=2
+variant=simple threads=4 splits=1 N=2048 d=256 Bq=32 Bk=64 repeat=1 kernel_ms=422.980 mean_ms=422.980
+Variant=simple Bk=64 Trial=3
+variant=simple threads=4 splits=1 N=2048 d=256 Bq=32 Bk=64 repeat=1 kernel_ms=426.235 mean_ms=426.235
+Variant=simple Bk=64 Trial=4
+variant=simple threads=4 splits=1 N=2048 d=256 Bq=32 Bk=64 repeat=1 kernel_ms=426.282 mean_ms=426.282
+Variant=simple Bk=64 Trial=5
+variant=simple threads=4 splits=1 N=2048 d=256 Bq=32 Bk=64 repeat=1 kernel_ms=426.688 mean_ms=426.688
+Variant=simple Bk=128 Trial=1
+variant=simple threads=4 splits=1 N=2048 d=256 Bq=32 Bk=128 repeat=1 kernel_ms=443.917 mean_ms=443.917
+Variant=simple Bk=128 Trial=2
+variant=simple threads=4 splits=1 N=2048 d=256 Bq=32 Bk=128 repeat=1 kernel_ms=442.876 mean_ms=442.876
+Variant=simple Bk=128 Trial=3
+variant=simple threads=4 splits=1 N=2048 d=256 Bq=32 Bk=128 repeat=1 kernel_ms=444.568 mean_ms=444.568
+Variant=simple Bk=128 Trial=4
+variant=simple threads=4 splits=1 N=2048 d=256 Bq=32 Bk=128 repeat=1 kernel_ms=441.013 mean_ms=441.013
+Variant=simple Bk=128 Trial=5
+variant=simple threads=4 splits=1 N=2048 d=256 Bq=32 Bk=128 repeat=1 kernel_ms=441.364 mean_ms=441.364
+Variant=simd Bk=16 Trial=1
+variant=simd threads=4 splits=1 N=2048 d=256 Bq=32 Bk=16 repeat=1 kernel_ms=142.633 mean_ms=142.633
+Variant=simd Bk=16 Trial=2
+variant=simd threads=4 splits=1 N=2048 d=256 Bq=32 Bk=16 repeat=1 kernel_ms=143.032 mean_ms=143.032
+Variant=simd Bk=16 Trial=3
+variant=simd threads=4 splits=1 N=2048 d=256 Bq=32 Bk=16 repeat=1 kernel_ms=145.901 mean_ms=145.901
+Variant=simd Bk=16 Trial=4
+variant=simd threads=4 splits=1 N=2048 d=256 Bq=32 Bk=16 repeat=1 kernel_ms=145.666 mean_ms=145.666
+Variant=simd Bk=16 Trial=5
+variant=simd threads=4 splits=1 N=2048 d=256 Bq=32 Bk=16 repeat=1 kernel_ms=145.839 mean_ms=145.839
+Variant=simd Bk=32 Trial=1
+variant=simd threads=4 splits=1 N=2048 d=256 Bq=32 Bk=32 repeat=1 kernel_ms=159.649 mean_ms=159.649
+Variant=simd Bk=32 Trial=2
+variant=simd threads=4 splits=1 N=2048 d=256 Bq=32 Bk=32 repeat=1 kernel_ms=159.870 mean_ms=159.870
+Variant=simd Bk=32 Trial=3
+variant=simd threads=4 splits=1 N=2048 d=256 Bq=32 Bk=32 repeat=1 kernel_ms=160.075 mean_ms=160.075
+Variant=simd Bk=32 Trial=4
+variant=simd threads=4 splits=1 N=2048 d=256 Bq=32 Bk=32 repeat=1 kernel_ms=159.426 mean_ms=159.426
+Variant=simd Bk=32 Trial=5
+variant=simd threads=4 splits=1 N=2048 d=256 Bq=32 Bk=32 repeat=1 kernel_ms=163.040 mean_ms=163.040
+Variant=simd Bk=64 Trial=1
+variant=simd threads=4 splits=1 N=2048 d=256 Bq=32 Bk=64 repeat=1 kernel_ms=159.608 mean_ms=159.608
+Variant=simd Bk=64 Trial=2
+variant=simd threads=4 splits=1 N=2048 d=256 Bq=32 Bk=64 repeat=1 kernel_ms=159.277 mean_ms=159.277
+Variant=simd Bk=64 Trial=3
+variant=simd threads=4 splits=1 N=2048 d=256 Bq=32 Bk=64 repeat=1 kernel_ms=157.597 mean_ms=157.597
+Variant=simd Bk=64 Trial=4
+variant=simd threads=4 splits=1 N=2048 d=256 Bq=32 Bk=64 repeat=1 kernel_ms=158.410 mean_ms=158.410
+Variant=simd Bk=64 Trial=5
+variant=simd threads=4 splits=1 N=2048 d=256 Bq=32 Bk=64 repeat=1 kernel_ms=161.262 mean_ms=161.262
+Variant=simd Bk=128 Trial=1
+variant=simd threads=4 splits=1 N=2048 d=256 Bq=32 Bk=128 repeat=1 kernel_ms=194.832 mean_ms=194.832
+Variant=simd Bk=128 Trial=2
+variant=simd threads=4 splits=1 N=2048 d=256 Bq=32 Bk=128 repeat=1 kernel_ms=197.823 mean_ms=197.823
+Variant=simd Bk=128 Trial=3
+variant=simd threads=4 splits=1 N=2048 d=256 Bq=32 Bk=128 repeat=1 kernel_ms=191.558 mean_ms=191.558
+Variant=simd Bk=128 Trial=4
+variant=simd threads=4 splits=1 N=2048 d=256 Bq=32 Bk=128 repeat=1 kernel_ms=197.958 mean_ms=197.958
+Variant=simd Bk=128 Trial=5
+variant=simd threads=4 splits=1 N=2048 d=256 Bq=32 Bk=128 repeat=1 kernel_ms=192.236 mean_ms=192.236
+Variant=splitkv Bk=16 Trial=1
+variant=splitkv threads=4 splits=4 N=2048 d=256 Bq=32 Bk=16 repeat=1 kernel_ms=161.457 mean_ms=161.457
+Variant=splitkv Bk=16 Trial=2
+variant=splitkv threads=4 splits=4 N=2048 d=256 Bq=32 Bk=16 repeat=1 kernel_ms=160.628 mean_ms=160.628
+Variant=splitkv Bk=16 Trial=3
+variant=splitkv threads=4 splits=4 N=2048 d=256 Bq=32 Bk=16 repeat=1 kernel_ms=160.959 mean_ms=160.959
+Variant=splitkv Bk=16 Trial=4
+variant=splitkv threads=4 splits=4 N=2048 d=256 Bq=32 Bk=16 repeat=1 kernel_ms=162.664 mean_ms=162.664
+Variant=splitkv Bk=16 Trial=5
+variant=splitkv threads=4 splits=4 N=2048 d=256 Bq=32 Bk=16 repeat=1 kernel_ms=162.012 mean_ms=162.012
+Variant=splitkv Bk=32 Trial=1
+variant=splitkv threads=4 splits=4 N=2048 d=256 Bq=32 Bk=32 repeat=1 kernel_ms=171.414 mean_ms=171.414
+Variant=splitkv Bk=32 Trial=2
+variant=splitkv threads=4 splits=4 N=2048 d=256 Bq=32 Bk=32 repeat=1 kernel_ms=171.068 mean_ms=171.068
+Variant=splitkv Bk=32 Trial=3
+variant=splitkv threads=4 splits=4 N=2048 d=256 Bq=32 Bk=32 repeat=1 kernel_ms=171.090 mean_ms=171.090
+Variant=splitkv Bk=32 Trial=4
+variant=splitkv threads=4 splits=4 N=2048 d=256 Bq=32 Bk=32 repeat=1 kernel_ms=169.294 mean_ms=169.294
+Variant=splitkv Bk=32 Trial=5
+variant=splitkv threads=4 splits=4 N=2048 d=256 Bq=32 Bk=32 repeat=1 kernel_ms=171.147 mean_ms=171.147
+Variant=splitkv Bk=64 Trial=1
+variant=splitkv threads=4 splits=4 N=2048 d=256 Bq=32 Bk=64 repeat=1 kernel_ms=170.651 mean_ms=170.651
+Variant=splitkv Bk=64 Trial=2
+variant=splitkv threads=4 splits=4 N=2048 d=256 Bq=32 Bk=64 repeat=1 kernel_ms=169.527 mean_ms=169.527
+Variant=splitkv Bk=64 Trial=3
+variant=splitkv threads=4 splits=4 N=2048 d=256 Bq=32 Bk=64 repeat=1 kernel_ms=173.577 mean_ms=173.577
+Variant=splitkv Bk=64 Trial=4
+variant=splitkv threads=4 splits=4 N=2048 d=256 Bq=32 Bk=64 repeat=1 kernel_ms=171.031 mean_ms=171.031
+Variant=splitkv Bk=64 Trial=5
+variant=splitkv threads=4 splits=4 N=2048 d=256 Bq=32 Bk=64 repeat=1 kernel_ms=173.333 mean_ms=173.333
+Variant=splitkv Bk=128 Trial=1
+variant=splitkv threads=4 splits=4 N=2048 d=256 Bq=32 Bk=128 repeat=1 kernel_ms=180.011 mean_ms=180.011
+Variant=splitkv Bk=128 Trial=2
+variant=splitkv threads=4 splits=4 N=2048 d=256 Bq=32 Bk=128 repeat=1 kernel_ms=205.076 mean_ms=205.076
+Variant=splitkv Bk=128 Trial=3
+variant=splitkv threads=4 splits=4 N=2048 d=256 Bq=32 Bk=128 repeat=1 kernel_ms=200.620 mean_ms=200.620
+Variant=splitkv Bk=128 Trial=4
+variant=splitkv threads=4 splits=4 N=2048 d=256 Bq=32 Bk=128 repeat=1 kernel_ms=203.687 mean_ms=203.687
+Variant=splitkv Bk=128 Trial=5
+variant=splitkv threads=4 splits=4 N=2048 d=256 Bq=32 Bk=128 repeat=1 kernel_ms=201.845 mean_ms=201.845

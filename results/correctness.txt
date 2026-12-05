@@ -1,0 +1,3 @@
+make: Entering directory '/scratch/heb229/parallelizing-transformers-main/parallelizing-transformers-main/parallel-flash-attention'
+all checks passed
+make: Leaving directory '/scratch/heb229/parallelizing-transformers-main/parallelizing-transformers-main/parallel-flash-attention'
