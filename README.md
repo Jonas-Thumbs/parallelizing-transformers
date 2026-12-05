@@ -105,11 +105,11 @@ Or check one configuration:
 ./parallel-flash-attention/parallel_flash_attention 257 33 --variant splitkv --threads 4 --splits 4 --bq 8 --bk 16 --seed 42 --check --quiet
 ```
 
-Only the combined program supports `--check`. Use the direct execution commands above for the other implementations.
+Only the combined program supports `--check`. The sequential and standalone OpenMP implementations were also compared independently against the naive reference using printed output matrices at `N=17`, `d=8`, `Bq=8`, `Bk=6`, and seed `42`. All 136 output values matched at the displayed six-decimal precision. See [command_and_results.md](command_and_results.md) for the commands and saved results.
 
 All programs print `kernel_ms`, the attention-kernel time in milliseconds. The combined program also reports `mean_ms` and the actual number of splits. When `--repeat` is greater than 1, `kernel_ms` is the fastest run. For independent benchmark trials, use `--repeat 1` and start the program several times.
 
-Our benchmarks used five independent executions per configuration. All testing commands and results are available in [command_and_results.md](command_and_results.md).
+Our benchmarks used five independent executions per configuration. An additional 30 process-wide cache-counter measurements were collected using Linux `perf`. All testing commands and results are available in [command_and_results.md](command_and_results.md).
 
 To record page faults and peak resident memory for one run, use GNU `time`:
 
@@ -118,7 +118,7 @@ To record page faults and peak resident memory for one run, use GNU `time`:
     ./naive_attention/naive_attention 2048 256 --seed 42 --quiet
 ```
 
-GNU `time` measures the whole process (including allocation and input generation); `kernel_ms` measures the attention kernel.
+GNU `time` measures the whole process (including allocation and input generation); `kernel_ms` measures the attention kernel. Cache references and cache misses were also collected with `perf stat -e cache-references,cache-misses`; these are process-wide, hardware-dependent counters rather than direct measurements of individual cache levels.
 
 ### OpenMP scheduling
 
@@ -148,7 +148,7 @@ Our Monsoon benchmarking covered the following tests, using five independent exe
 | Scheduling comparison | Static, dynamic, guided for simple and SIMD | 30 |
 | **Total** | | **495** |
 
-The recorded results include all 495 planned performance measurements. Correctness results were recorded separately. The larger checks passed for `simple`, `simd`, and `splitkv`, with maximum absolute errors on the order of `1e-15`.
+The recorded results include all 495 planned performance measurements, plus 30 additional cache-counter trials. Correctness results were recorded separately. The larger checks passed for `simple`, `simd`, and `splitkv`, with maximum absolute errors on the order of `1e-15`. Independent printed-output comparisons for sequential and standalone OpenMP also matched the naive reference to six decimal places.
 
 The benchmarks were conducted on NAU's Monsoon computing cluster using node `cn38`, equipped with Intel Xeon E5-2680 v4 processors, and GCC 14.3.1.
 
