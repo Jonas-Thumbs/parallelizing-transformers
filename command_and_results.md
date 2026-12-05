@@ -2,7 +2,7 @@
 
 ## Runtime environment
 
-These results were collected on Northern Arizona University's **Monsoon** computing cluster. These measurements are the exact results.
+These results were collected on Northern Arizona University's **Monsoon** computing cluster. The tables below contain the recorded measurements from our experiments.
 
 | Setting | Recorded setup |
 |---|---|
@@ -14,12 +14,12 @@ These results were collected on Northern Arizona University's **Monsoon** comput
 | Cache | L1d: 896 KiB total; L2: 7 MiB total; L3: 70 MiB total across two sockets |
 | Compiler | GCC 14.3.1 (`gcc (GCC) 14.3.1 20251022`) |
 | Build options | `-O3 -std=c11 -Wall -Wextra`; `-fopenmp` for OpenMP executables; linked with `-lm` |
-| Slurm resource request | One node, one task, 8 CPUs per task, 8 GiB memory, four-hour limit (interactive command shown below) |
+| Slurm resource request | One node, one task, 8 CPUs per task, 8 GiB memory; the example command below requests one hour |
 | OpenMP environment for main runs | `OMP_DYNAMIC=FALSE`, `OMP_PLACES=cores`, `OMP_PROC_BIND=close`, `OMP_SCHEDULE=static` |
 | Reference workload | `N=2048`, `d=256`, `Bq=32`, `Bk=64`, seed `42` |
 | Thread count | 4 for parallel runs unless the experiment changes it |
 | Repetitions | Five separate process executions per configuration; `--repeat 1` for the combined program |
-| Measurements | `kernel_ms` in milliseconds; baseline process-wide minor/major page faults and maximum RSS from GNU `/usr/bin/time` |
+| Measurements | `kernel_ms` in milliseconds; baseline process-wide minor/major page faults and maximum RSS from GNU `/usr/bin/time`; additional process-wide user-space cache counters from `perf` |
 
 **Important:** The compute node had 28 physical CPU cores. Our Slurm allocation requested 8. Most parallel experiments used 4 OpenMP threads, while thread-scaling experiments tested 1, 2, 4, and 8 threads. All commands below were performed in a Bash terminal in the repository root. In each result table, Run 1–5 are the recorded `kernel_ms` values; Mean is the arithmetic mean and SD is the standard deviation.
 
@@ -83,7 +83,7 @@ done | tee results/large_correctness.txt
 | simd | 4.663e-15 | PASSED |
 | splitkv | 4.052e-15 | PASSED |
 
-The built-in correctness checks passed. The standalone sequential and original OpenMP executables were not independently checked by this suite.
+The built-in correctness checks passed. The standalone sequential and original OpenMP executables were not independently checked by this suite. They were subsequently compared against the naive reference using printed output matrices (Section 10).
 
 ## 2. Implementation comparison
 ```bash
@@ -513,4 +513,92 @@ export OMP_SCHEDULE=static
 
 ---
 
-**Summary:** 495 recorded performance runs across eight experiment groups.
+
+## 10. Independent correctness comparison (from printed)
+
+These checks use the same seed and dimensions for all implementations. The final query and key/value tiles are incomplete because `N=17`, `Bq=8`, and `Bk=6`. No `--quiet` option is used, so the programs print their matrices.
+
+```bash
+./naive_attention/naive_attention 17 8 --seed 42 \
+    > results/check_naive_output.txt
+
+./sequential-flash-attention/sequential_flash_attention \
+    17 8 --bq 8 --bk 6 --seed 42 \
+    > results/check_sequential_output.txt
+
+OMP_NUM_THREADS=4 \
+./simple-parallel-flash-attention/simple_parallel_flash_attention \
+    17 8 --bq 8 --bk 6 --seed 42 \
+    > results/check_standalone_output.txt
+```
+
+| Comparison against naive | Output values checked | Maximum difference at printed precision |
+|---|---:|---:|
+| Sequential FlashAttention | 136 | 0.000000 |
+| Standalone OpenMP FlashAttention | 136 | 0.000000 |
+
+The three input matrices and all 136 printed output values match across the files. Values are printed to six decimal places, so this establishes agreement at that precision, not a full double-precision error bound. The combined-program `--check` results in Section 1 report higher-precision maximum absolute errors.
+
+## 11. Process-wide cache-counter comparison
+
+We evaluated cache behavior using Linux `perf stat`, collecting five measurements for each of the six implementations. All implementations used `N=2048`, `d=256`, and seed `42`. The tiled implementations used `Bq=32` and `Bk=64`. The parallel implementations used four OpenMP threads, and SplitKV requested four key/value partitions.
+
+### Commands
+
+```bash
+for trial in 1 2 3 4 5
+do
+    echo "Implementation=naive Trial=$trial"
+    perf stat -e cache-references,cache-misses \
+        ./naive_attention/naive_attention 2048 256 --seed 42 --quiet
+done 2>&1 | tee results/cache_naive.txt
+
+for trial in 1 2 3 4 5
+do
+    echo "Implementation=sequential Trial=$trial"
+    perf stat -e cache-references,cache-misses \
+        ./sequential-flash-attention/sequential_flash_attention \
+        2048 256 --bq 32 --bk 64 --seed 42 --quiet
+done 2>&1 | tee results/cache_sequential.txt
+
+for trial in 1 2 3 4 5
+do
+    echo "Implementation=standalone Trial=$trial"
+    OMP_NUM_THREADS=4 perf stat -e cache-references,cache-misses \
+        ./simple-parallel-flash-attention/simple_parallel_flash_attention \
+        2048 256 --bq 32 --bk 64 --seed 42 --quiet
+done 2>&1 | tee results/cache_standalone.txt
+
+for variant in simple simd splitkv
+do
+    for trial in 1 2 3 4 5
+    do
+        echo "Variant=$variant Trial=$trial"
+        perf stat -e cache-references,cache-misses \
+            ./parallel-flash-attention/parallel_flash_attention \
+            2048 256 --variant "$variant" --threads 4 --splits 4 \
+            --bq 32 --bk 64 --seed 42 --repeat 1 --quiet
+    done
+done 2>&1 | tee results/cache_combined.txt
+```
+
+### Recorded results
+
+| Implementation | Trials | Mean cache references | Mean cache misses | Aggregate miss/reference ratio |
+|---|---:|---:|---:|---:|
+| `naive` | 5 | 1,215,655,089 | 1,106,242 | 0.091% |
+| `sequential` | 5 | 21,335,234 | 88,941 | 0.417% |
+| `standalone` | 5 | 19,915,932 | 122,637 | 0.616% |
+| `simple` | 5 | 21,348,501 | 8,993 | 0.042% |
+| `simd` | 5 | 19,787,428 | 70,637 | 0.357% |
+| `splitkv` | 5 | 21,055,876 | 334,004 | 1.586% |
+
+The cache miss/reference ratio is calculated as `100 × total cache misses / total cache references` across the five trials. The `perf` output identifies these as user-space, process-wide hardware events, rather than kernel-only measurements or individual L1, L2, and L3 cache statistics.
+
+Some cache measurements varied considerably between trials. For example, one sequential run recorded 1,528 cache misses, while some combined `simple` runs recorded approximately 2,000. Therefore, these results provide a comparison of recorded cache activity but do not independently establish that a particular optimization improved cache locality.
+
+---
+
+## Summary
+
+The experimental evaluation included 525 measured executions: 495 kernel-timing trials across eight experiment groups and 30 cache-counter trials using `perf`. Three independent printed-output correctness checks were also performed. The cache-counter trials additionally recorded kernel execution times but were analyzed separately from the other timing measurements.
