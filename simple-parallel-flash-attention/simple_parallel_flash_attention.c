@@ -294,13 +294,14 @@ int main(int argc, char *argv[])
     int d = DEFAULT_D;
     int Bq = DEFAULT_BQ;
     int Bk = DEFAULT_BK;
+    unsigned int seed = SEED;
     bool verbose = DEFAULT_VERBOSE;
 
     // check to make sure the number of arguments does not exceed the expected limit
-    if (argc > 8)
+    if (argc > 10)
     {
         fprintf(stderr, "Error: Too many arguments provided.\n");
-        fprintf(stderr, "Usage: %s [N] [d] [--bq Bq] [--bk Bk] [--quiet]\n", argv[0]);
+        fprintf(stderr, "Usage: %s [N] [d] [--bq Bq] [--bk Bk] [--quiet] [--seed SEED]\n", argv[0]);
         return 1;
     }
 
@@ -308,12 +309,13 @@ int main(int argc, char *argv[])
         //IE: set variables based on user input, if provided
 
         // Parse the first two command-line arguments for N and d
-    if (argc > 1) N = atoi(argv[1]);
-    if (argc > 2) d = atoi(argv[2]);
+    int first_option = 1;
+    if (first_option < argc && argv[first_option][0] != '-') N = atoi(argv[first_option++]);
+    if (first_option < argc && argv[first_option][0] != '-') d = atoi(argv[first_option++]);
 
         // Parse additional command-line arguments for Bq, Bk, and quiet flags
             // loop allows for the commands to be in any order
-    for (int i = 3; i < argc; i++)
+    for (int i = first_option; i < argc; i++)
     {
         // check bq
         if (strcmp(argv[i], "--bq") == 0)
@@ -324,6 +326,18 @@ int main(int argc, char *argv[])
         else if (strcmp(argv[i], "--bk") == 0)
         {
             Bk = atoi(argv[++i]);
+        }
+        else if (strcmp(argv[i], "--seed") == 0)
+        {
+            const char *value = ++i < argc ? argv[i] : "";
+            char *end;
+            unsigned long long parsed = strtoull(value, &end, 10);
+            if (value[0] < '0' || value[0] > '9' || *end || parsed > (unsigned int)-1)
+            {
+                fprintf(stderr, "Error: --seed requires an unsigned integer.\n");
+                return 1;
+            }
+            seed = (unsigned int)parsed;
         }
         // check quiet (ie verbosity for printing)
         else if (strcmp(argv[i], "--quiet") == 0)
@@ -348,7 +362,7 @@ int main(int argc, char *argv[])
     double (*O)[d] = malloc(sizeof(double[N][d]));
 
     // generate based on seed
-    srand(SEED);
+    srand(seed);
 
     // fill the query, key, and value matrices with random values between 0 and 1
     for (int i = 0; i < N; i++)
