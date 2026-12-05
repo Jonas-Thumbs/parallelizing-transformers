@@ -66,6 +66,7 @@ make check    # correctness test of all variants
 | `--splits S`  | number of key/value chunks for `splitkv`; 0 means automatic | 0 |
 | `--repeat R`  | run the kernel `R` times and report the best and the mean time | 1 |
 | `--check`     | also compute naive attention and report the largest absolute difference | off |
+| `--seed SEED` | seed used to generate Q, K and V | 42 |
 | `--quiet`     | do not print the matrices | off |
 
 Always pass `--quiet` for large `N`, otherwise all four matrices are printed.
@@ -147,7 +148,7 @@ Timing. Use `--repeat` and look at `kernel_ms` (the best run). The first run is 
 OMP_PROC_BIND=close OMP_PLACES=cores ./parallel_flash_attention 2048 256 --threads 8 --repeat 10 --quiet
 ```
 
-Comparing with the other implementations. All implementations in this repository use the same seed (42) and fill Q, K and V in the same order, so the outputs can be compared directly. For a sequential baseline, run `../sequential-flash-attention` with the same `N`, `d`, `--bq` and `--bk`.
+Comparing with the other implementations. All implementations in this repository default to seed 42, accept an explicit `--seed SEED` and fill Q, K and V in the same order, so the outputs can be compared directly when the seeds match. For a sequential baseline, run `../sequential-flash-attention` with the same `N`, `d`, `--bq` and `--bk`.
 
 Stack size. Each thread keeps its tile workspace on its stack: `Bq * Bk + Bq * d + 2 * Bq` doubles (about 650 KB for Bq=256, Bk=64, d=256). If very large tiles crash with a segmentation fault, raise the thread stack size, for example `OMP_STACKSIZE=64M`.
 
