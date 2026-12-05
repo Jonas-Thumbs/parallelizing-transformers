@@ -724,6 +724,12 @@ int main(int argc, char *argv[])
         omp_set_num_threads(threads);
     }
 
+    // use static scheduling by default if none is specified
+    if (getenv("OMP_SCHEDULE") == NULL)
+    {
+        omp_set_schedule(omp_sched_static, 0);
+    }
+
     // The three inputs and the output all have N rows and d columns.
     size_t matrix_bytes = sizeof(double[N][d]);
     double (*Q)[d] = checked_malloc(matrix_bytes);
