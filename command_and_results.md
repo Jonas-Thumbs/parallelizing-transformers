@@ -552,7 +552,8 @@ do
     perf stat -e cache-references,cache-misses \
         ./naive_attention/naive_attention 2048 256 --seed 42 --quiet
 done 2>&1 | tee results/cache_naive.txt
-
+```
+```bash
 for trial in 1 2 3 4 5
 do
     echo "Implementation=sequential Trial=$trial"
@@ -560,7 +561,8 @@ do
         ./sequential-flash-attention/sequential_flash_attention \
         2048 256 --bq 32 --bk 64 --seed 42 --quiet
 done 2>&1 | tee results/cache_sequential.txt
-
+```
+```bash
 for trial in 1 2 3 4 5
 do
     echo "Implementation=standalone Trial=$trial"
@@ -568,7 +570,8 @@ do
         ./simple-parallel-flash-attention/simple_parallel_flash_attention \
         2048 256 --bq 32 --bk 64 --seed 42 --quiet
 done 2>&1 | tee results/cache_standalone.txt
-
+```
+```bash
 for variant in simple simd splitkv
 do
     for trial in 1 2 3 4 5
