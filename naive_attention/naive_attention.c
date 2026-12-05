@@ -9,6 +9,9 @@
 #include<string.h>
 #include <time.h>
 
+// needed for clock_gettime
+#define _POSIX_C_SOURCE 200809L
+
 
 #define DEFAULT_N 10
 #define DEFAULT_D 5
