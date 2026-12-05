@@ -136,6 +136,7 @@ The scheduling setting applies to the query-tile loop. A SplitKV run with only o
 
 Our Monsoon benchmarking covered the following tests, using five independent executions per configuration:
 
+
 | Experiment | What changes | Measurements |
 |---|---|---:|
 | Implementation baselines | Naive, sequential, standalone OpenMP, and all combined variants | 30 |
@@ -146,9 +147,10 @@ Our Monsoon benchmarking covered the following tests, using five independent exe
 | SplitKV sensitivity | 1, 2, 4, 8 requested splits | 20 |
 | Seed sensitivity | Seeds 42, 123, 456 | 15 |
 | Scheduling comparison | Static, dynamic, guided for simple and SIMD | 30 |
-| **Total** | | **495** |
+| Cache performance | Cache references and misses for all six implementations | 30 |
+| **Total** | | **525** |
 
-The recorded results include all 495 planned performance measurements, plus 30 additional cache-counter trials. Correctness results were recorded separately. The larger checks passed for `simple`, `simd`, and `splitkv`, with maximum absolute errors on the order of `1e-15`. Independent printed-output comparisons for sequential and standalone OpenMP also matched the naive reference to six decimal places.
+The recorded results include 525 experimental measurements covering execution time, parallel scalability, optimization parameters, scheduling, and cache behavior. Correctness results were recorded separately. The larger checks passed for `simple`, `simd`, and `splitkv`, with maximum absolute errors on the order of `1e-15`. Independent printed-output comparisons for sequential and standalone OpenMP also matched the naive reference to six decimal places.
 
 The benchmarks were conducted on NAU's Monsoon computing cluster using node `cn38`, equipped with Intel Xeon E5-2680 v4 processors, and GCC 14.3.1.
 
