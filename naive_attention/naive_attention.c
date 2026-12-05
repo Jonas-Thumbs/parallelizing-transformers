@@ -2,6 +2,7 @@
  * This file contains a naive implementation of Scaled Dot-Product Attention. 
  * It may be used as a baseline for faster implementations. 
 */
+// needed for get time
 #define _POSIX_C_SOURCE 200809L
 
 #include<stdio.h>
