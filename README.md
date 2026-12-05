@@ -27,21 +27,6 @@ The standalone OpenMP implementation and the combined program's `simple` variant
 | `simd` | Parallel query tiles with explicit SIMD optimizations. |
 | `splitkv` | Divides key/value tiles into extra tasks and combines partial results. |
 
-## Requirements and compilation
-
-The programs require Linux, GCC, `make`, and OpenMP support. Run the following commands from the repository root (the directory containing the four program folders):
-
-```bash
-make -C naive_attention
-make -C sequential-flash-attention
-make -C simple-parallel-flash-attention
-make -C parallel-flash-attention
-```
-
-The Makefiles use `-O3` and `-std=c11`. The OpenMP programs also use `-fopenmp`. To force a rebuild after editing code, add `-B` to `make` (for example, `make -B -C parallel-flash-attention`).
-
-## Run the programs
-
 ## Setup
 
 The programs require Linux, GCC, `make`, and OpenMP support. Run the following commands from the repository root (the directory containing the four program folders).
