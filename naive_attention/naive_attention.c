@@ -128,30 +128,38 @@ int main(int argc, char* argv[])
 {
     int N = DEFAULT_N;
     int d = DEFAULT_D;
+    unsigned int seed = 42;
     bool verbose = true;
 
-    // parse CLI params
-    if (argc > 1) N = atoi(argv[1]);
-    if (argc > 2) d = atoi(argv[2]);
-    if (argc > 3)
+    int first_option = 1;
+    if (first_option < argc && argv[first_option][0] != '-') N = atoi(argv[first_option++]);
+    if (first_option < argc && argv[first_option][0] != '-') d = atoi(argv[first_option++]);
+
+    for (int i = first_option; i < argc; i++)
     {
-        if (strcmp(argv[3], "--quiet") == 0)
+        if (strcmp(argv[i], "--quiet") == 0)
         {
             verbose = false;
         }
+        else if (strcmp(argv[i], "--seed") == 0)
+        {
+            const char *value = ++i < argc ? argv[i] : "";
+            char *end;
+            unsigned long long parsed = strtoull(value, &end, 10);
+            if (value[0] < '0' || value[0] > '9' || *end || parsed > (unsigned int)-1)
+            {
+                fprintf(stderr, "Error: --seed requires an unsigned integer.\n");
+                return 1;
+            }
+            seed = (unsigned int)parsed;
+        }
         else
         {
-            perror("Unexpected argument.");
-            exit(2);
+            fprintf(stderr, "Usage: %s [N] [d] [--quiet] [--seed SEED]\n", argv[0]);
+            return 2;
         }
     }
-    if (argc > 4)
-    {
-        perror("Too many arguments. ");
-        exit(1);
-    }
 
-    
     // allocate matrices Q, K, V of shape N x d on the heap
     double (*Q)[d] = malloc(sizeof(double[N][d]));
     double (*K)[d] = malloc(sizeof(double[N][d]));
@@ -159,7 +167,7 @@ int main(int argc, char* argv[])
     double (*O)[d] = malloc(sizeof(double[N][d]));
 
     // random seed
-    srand(42);
+    srand(seed);
 
     // Init Q, K, V 
     for (int i=0; i<N; i++)
