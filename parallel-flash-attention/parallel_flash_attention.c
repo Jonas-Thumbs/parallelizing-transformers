@@ -372,7 +372,7 @@ void flashattention(int N, int d, double Q[N][d], double K[N][d],
 {
     int n_ktiles = (N + Bk - 1) / Bk;
 
-    #pragma omp parallel for
+    #pragma omp parallel for schedule(runtime)
     for (int q_start = 0; q_start < N; q_start += Bq)
     {
         // These buffers belong to this group of queries and are private to its worker.
